@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+receipt.md
+dist/
+build/
+*.egg-info/

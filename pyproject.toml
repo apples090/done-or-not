@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "done-or-not"
+version = "0.1.0"
+description = "Generate a verifiable evidence receipt (receipt.md) for AI agent work: git diff stats, test results, file hashes."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["ai-agent", "verification", "receipt", "git", "testing"]
+
+[project.scripts]
+doneornot = "doneornot:main"
+
+[tool.setuptools]
+py-modules = ["doneornot"]
