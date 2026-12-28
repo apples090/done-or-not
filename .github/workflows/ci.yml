@@ -1,0 +1,55 @@
+# DoneOrNot CI — 放到仓库 .github/workflows/ci.yml，README 徽章自动对上
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: CLI smoke test
+        run: |
+          python doneornot.py --version
+          python doneornot.py --help
+
+      - name: Receipt self-check (dogfooding)
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@example.com"
+          python doneornot.py --title "CI self-check" --test-cmd "python -m unittest discover -s tests" --fail-on-test-failure
+          test -s receipt.md
+          grep -q "Evidence summary" receipt.md
+          grep -q "Test command passed" receipt.md
+          echo "--- receipt.md ---"
+          cat receipt.md
+
+      - name: Upload receipt artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: receipt-py${{ matrix.python-version }}
+          path: receipt.md
+          if-no-files-found: ignore
