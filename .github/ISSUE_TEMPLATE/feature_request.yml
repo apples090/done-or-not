@@ -1,0 +1,27 @@
+name: Feature request
+description: What else should a receipt capture?
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: bluff
+    attributes:
+      label: What bluff should this catch?
+      description: Describe a way an agent (or human) can claim "done" that DoneOrNot currently misses.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed receipt change
+      description: What should the receipt record, and how can it be verified from the repo or test run?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Ground rules check
+      options:
+        - label: This needs no new dependency
+        - label: This needs no network call or telemetry
+        - label: The claim is verifiable from local evidence
